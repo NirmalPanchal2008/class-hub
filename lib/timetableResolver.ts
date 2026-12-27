@@ -5,6 +5,29 @@ import {
   TimetableSlot,
 } from './supabase';
 
+export const LAB_BATCHES = ['A12', 'B12', 'C12', 'D12'] as const;
+export const TUT_BATCHES = ['P12', 'Q12', 'R12'] as const;
+export const BATCHES = ['All', ...LAB_BATCHES, ...TUT_BATCHES];
+
+export function matchesBatchFilter(
+  targetBatch: string,
+  labBatch: string,
+  tutBatch: string
+): boolean {
+  if (!targetBatch || targetBatch === 'All') return true;
+  if ((LAB_BATCHES as readonly string[]).includes(targetBatch)) {
+    return labBatch === 'All' || targetBatch === labBatch;
+  }
+  if ((TUT_BATCHES as readonly string[]).includes(targetBatch)) {
+    return tutBatch === 'All' || targetBatch === tutBatch;
+  }
+  return (
+    (labBatch === 'All' && tutBatch === 'All') ||
+    targetBatch === labBatch ||
+    targetBatch === tutBatch
+  );
+}
+
 export type ResolvedSlot = {
   id: string;
   start_time: string;
@@ -51,11 +74,20 @@ export function getSlotLiveStatus(
   return 'past';
 }
 
-export const DAY_NAMES = ['', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+export const DAY_NAMES = [
+  '',
+  'Monday',
+  'Tuesday',
+  'Wednesday',
+  'Thursday',
+  'Friday',
+  'Saturday',
+];
 
 export function resolveTimetableForDate(params: {
   date: Date;
-  selectedBatch: string;
+  labBatch: string;
+  tutBatch: string;
   subjects: Subject[];
   slots: TimetableSlot[];
   overrides: TimetableOverride[];
@@ -65,7 +97,8 @@ export function resolveTimetableForDate(params: {
   swappedFromDay: number | null;
   swapNote: string | null;
 } {
-  const { date, selectedBatch, subjects, slots, overrides, daySwaps } = params;
+  const { date, labBatch, tutBatch, subjects, slots, overrides, daySwaps } =
+    params;
   const dateStr = toLocalDateString(date);
   const subjectMap = new Map(subjects.map((s) => [s.id, s]));
 
@@ -74,12 +107,13 @@ export function resolveTimetableForDate(params: {
 
   const dateOverrides = overrides.filter((o) => o.override_date === dateStr);
 
-  const matchesBatch = (slotBatch: string) =>
-    selectedBatch === 'All' || slotBatch === 'All' || slotBatch === selectedBatch;
-
   const baseSlots =
     effectiveDay >= 1 && effectiveDay <= 6
-      ? slots.filter((s) => s.day_of_week === effectiveDay && matchesBatch(s.batch))
+      ? slots.filter(
+          (s) =>
+            s.day_of_week === effectiveDay &&
+            matchesBatchFilter(s.batch, labBatch, tutBatch)
+        )
       : [];
 
   const resolved: ResolvedSlot[] = baseSlots.map((slot) => {
@@ -123,9 +157,10 @@ export function resolveTimetableForDate(params: {
     };
   });
 
-  // Add one-off extra lectures for this date
   const extras = dateOverrides.filter(
-    (o) => o.status === 'extra' && matchesBatch(o.batch || 'All')
+    (o) =>
+      o.status === 'extra' &&
+      matchesBatchFilter(o.batch || 'All', labBatch, tutBatch)
   );
 
   for (const ex of extras) {

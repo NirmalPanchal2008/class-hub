@@ -5,6 +5,8 @@ import { Announcement, supabase } from '@/lib/supabase';
 import { fetchWithCache, timeAgo } from '@/lib/offlineCache';
 import { BatchSelector, useBatch } from '@/components/BatchContext';
 import { Paperclip, Pin, WifiOff } from 'lucide-react';
+import { matchesBatchFilter } from '@/lib/timetableResolver';
+
 
 const TAGS = ['all', 'urgent', 'exam', 'timetable', 'holiday', 'general'];
 
@@ -17,7 +19,7 @@ const TAG_STYLES: Record<string, string> = {
 };
 
 export default function AnnouncementsPage() {
-  const { batch } = useBatch();
+  const { labBatch, tutBatch } = useBatch();
   const [items, setItems] = useState<Announcement[]>([]);
   const [selectedTag, setSelectedTag] = useState('all');
   const [fromCache, setFromCache] = useState(false);
@@ -50,8 +52,7 @@ export default function AnnouncementsPage() {
   }, []);
 
   const visible = items.filter((a) => {
-    const batchMatch =
-      batch === 'All' || a.target_batch === 'All' || a.target_batch === batch;
+    const batchMatch = matchesBatchFilter(a.target_batch, labBatch, tutBatch);
     const tagMatch = selectedTag === 'all' || a.tag === selectedTag;
     return batchMatch && tagMatch;
   });

@@ -53,7 +53,7 @@ function getWeekDates(baseDate: Date): Record<number, Date> {
 }
 
 export default function TimetablePage() {
-  const { batch } = useBatch();
+  const { labBatch, tutBatch } = useBatch();
   const [selectedDay, setSelectedDay] = useState<number>(1);
   const [todayStr, setTodayStr] = useState<string>('');
   const [weekDates, setWeekDates] = useState<Record<number, Date> | null>(null);
@@ -109,7 +109,8 @@ export default function TimetablePage() {
     data && activeDate
       ? resolveTimetableForDate({
           date: activeDate,
-          selectedBatch: batch,
+          selectedBatch:labBatch,
+                        tutBatch,
           subjects: data.subjects,
           slots: data.slots,
           overrides: data.overrides,

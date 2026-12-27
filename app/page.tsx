@@ -15,6 +15,7 @@ import {
   DAY_NAMES,
   formatTime,
   getSlotLiveStatus,
+  matchesBatchFilter,
   resolveTimetableForDate,
 } from '@/lib/timetableResolver';
 import { BatchSelector, useBatch } from '@/components/BatchContext';
@@ -37,7 +38,7 @@ const TAG_STYLES: Record<string, string> = {
 };
 
 export default function HomePage() {
-  const { batch } = useBatch();
+  const { labBatch, tutBatch } = useBatch();
   const [today, setToday] = useState<Date | null>(null);
   const [data, setData] = useState<HomeData | null>(null);
   const [fromCache, setFromCache] = useState(false);
@@ -104,7 +105,8 @@ export default function HomePage() {
     data && today
       ? resolveTimetableForDate({
           date: today,
-          selectedBatch: batch,
+          selectedBatch:labBatch,
+                        tutBatch,
           subjects: data.subjects,
           slots: data.slots,
           overrides: data.overrides,
@@ -113,11 +115,8 @@ export default function HomePage() {
       : { slots: [], swappedFromDay: null, swapNote: null };
 
   const visibleAnnouncements = (data?.announcements || [])
-    .filter(
-      (a) =>
-        batch === 'All' || a.target_batch === 'All' || a.target_batch === batch
-    )
-    .slice(0, 3);
+  .filter((a) => matchesBatchFilter(a.target_batch, labBatch, tutBatch))
+  .slice(0, 3);
 
   return (
     <div className="space-y-6">
