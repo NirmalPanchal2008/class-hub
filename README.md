@@ -2,7 +2,7 @@
 
 **ClassDesk** is a fast, offline-first Progressive Web App (PWA) built to centralize daily timetables, official announcements, and subject-wise study materials for a college division — with zero student login friction.
 
-🔗 **Live Demo:** `[Paste your Vercel URL here]`
+🔗 **Live Demo:** 'https://class-desk-rust.vercel.app/'
 
 ---
 
@@ -63,7 +63,7 @@ public/
 
 1. Clone the repository:
    ```bash
-   git clone [https://github.com/NirmalPanchal2008/class-hub.git](https://github.com/NirmalPanchal2008/class-hub.git)
+   git clone (https://github.com/NirmalPanchal2008/class-hub.git)
    cd class-hub
    ```
 
@@ -74,8 +74,8 @@ public/
 
 3. Create a `.env.local` file in the root directory:
    ```env
-   NEXT_PUBLIC_SUPABASE_URL=your_supabase_project_url
-   NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=your_supabase_publishable_key
+    NEXT_PUBLIC_SUPABASE_URL=https://kgryzclxepltphbaikqk.supabase.co
+    NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=sb_publishable_alSILnteyX51OYV7d59rOg_P48so9ju
    ```
 
 4. Start the development server:
