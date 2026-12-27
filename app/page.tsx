@@ -105,8 +105,8 @@ export default function HomePage() {
     data && today
       ? resolveTimetableForDate({
           date: today,
-          selectedBatch:labBatch,
-                        tutBatch,
+                  labBatch,
+                  tutBatch,
           subjects: data.subjects,
           slots: data.slots,
           overrides: data.overrides,

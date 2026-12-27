@@ -5,12 +5,12 @@ import { BottomNav } from '@/components/BottomNav';
 import { PwaRegister } from '@/components/PwaRegister';
 
 export const metadata: Metadata = {
-  title: 'Class Hub',
+  title: 'ClassDesk',
   description: 'Timetable, announcements, and subject-wise PDFs for our class.',
   appleWebApp: {
     capable: true,
     statusBarStyle: 'black-translucent',
-    title: 'Class Hub',
+    title: 'ClassDesk',
   },
   icons: {
     icon: '/icon-192.png',

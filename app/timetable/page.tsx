@@ -109,8 +109,8 @@ export default function TimetablePage() {
     data && activeDate
       ? resolveTimetableForDate({
           date: activeDate,
-          selectedBatch:labBatch,
-                        tutBatch,
+                  labBatch,
+                  tutBatch,
           subjects: data.subjects,
           slots: data.slots,
           overrides: data.overrides,
