@@ -123,9 +123,16 @@ export default function HomePage() {
     <div className="space-y-6">
       {/* Header */}
       <header className="flex items-center justify-between">
-        <div>
-          <h1 className="text-xl font-bold tracking-tight">Class Hub</h1>
-          <p className="text-xs text-zinc-400">{todayLabel || '\u00A0'}</p>
+        <div className="flex items-center gap-2.5">
+          <img
+            src="/icon-192.png"
+            alt="ClassDesk"
+            className="h-9 w-9 rounded-xl border border-zinc-800"
+          />
+          <div>
+            <h1 className="text-xl font-bold tracking-tight">ClassDesk</h1>
+            <p className="text-xs text-zinc-400">{todayLabel || '\u00A0'}</p>
+          </div>
         </div>
         <Link
           href="/admin"
@@ -135,6 +142,7 @@ export default function HomePage() {
           CR Admin
         </Link>
       </header>
+
 
       {/* Offline Banner */}
       {fromCache && updatedAt && (

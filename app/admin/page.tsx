@@ -293,7 +293,7 @@ export default function AdminPage() {
           href="/"
           className="inline-flex items-center gap-1.5 text-xs text-zinc-400 hover:text-zinc-100"
         >
-          <ArrowLeft className="h-3.5 w-3.5" /> Back to Class Hub
+          <ArrowLeft className="h-3.5 w-3.5" /> Back to ClassDesk
         </Link>
 
         <div className="rounded-2xl border border-zinc-800 bg-zinc-900/80 p-6 space-y-5">

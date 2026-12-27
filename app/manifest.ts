@@ -2,8 +2,8 @@ import type { MetadataRoute } from 'next';
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: 'Class Hub',
-    short_name: 'Class Hub',
+    name: 'ClassDesk',
+    short_name: 'ClassDesk',
     description: 'Timetable, announcements, and subject-wise PDFs for our class.',
     start_url: '/',
     display: 'standalone',

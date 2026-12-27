@@ -1,4 +1,4 @@
-const CACHE_NAME = 'classhub-v1';
+const CACHE_NAME = 'classdesk-v2';
 const SHELL_URLS = [
   '/',
   '/timetable',
